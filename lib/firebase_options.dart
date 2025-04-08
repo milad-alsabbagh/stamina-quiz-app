@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -30,10 +27,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.macOS:
         return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -47,28 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAVsRjLz1w0i5-jOa4-uFH8cevAgTg-RiU',
-    appId: '1:410425228677:android:aa72dba7017f22ec90d8ec',
-    messagingSenderId: '410425228677',
-    projectId: 'stamina-quiz',
-    storageBucket: 'stamina-quiz.firebasestorage.app',
+    apiKey: 'AIzaSyBE7wHWLOpqx6DgeXZZlOiJVf3pVqXX1K0',
+    appId: '1:393887129327:android:c30777638d23ea9c46051a',
+    messagingSenderId: '393887129327',
+    projectId: 'stamina-app-2d353',
+    storageBucket: 'stamina-app-2d353.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDg-iuWcx3erNC6icosQbJ8h058yG9D5Ig',
-    appId: '1:410425228677:ios:1fc4574a62902ea890d8ec',
-    messagingSenderId: '410425228677',
-    projectId: 'stamina-quiz',
-    storageBucket: 'stamina-quiz.firebasestorage.app',
+    apiKey: 'AIzaSyD9z9nvhvUdR_dA0QlCo4VdfnE3o-sN0FI',
+    appId: '1:393887129327:ios:48c0859f07adce1c46051a',
+    messagingSenderId: '393887129327',
+    projectId: 'stamina-app-2d353',
+    storageBucket: 'stamina-app-2d353.firebasestorage.app',
     iosBundleId: 'com.example.staminaQuiz',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDg-iuWcx3erNC6icosQbJ8h058yG9D5Ig',
-    appId: '1:410425228677:ios:1fc4574a62902ea890d8ec',
-    messagingSenderId: '410425228677',
-    projectId: 'stamina-quiz',
-    storageBucket: 'stamina-quiz.firebasestorage.app',
+    apiKey: 'AIzaSyD9z9nvhvUdR_dA0QlCo4VdfnE3o-sN0FI',
+    appId: '1:393887129327:ios:48c0859f07adce1c46051a',
+    messagingSenderId: '393887129327',
+    projectId: 'stamina-app-2d353',
+    storageBucket: 'stamina-app-2d353.firebasestorage.app',
     iosBundleId: 'com.example.staminaQuiz',
   );
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyChzqIDxdDCPCrszlgXwyibszU9AEJ-Pvw',
+    appId: '1:393887129327:web:3e4a27e682ab7a3046051a',
+    messagingSenderId: '393887129327',
+    projectId: 'stamina-app-2d353',
+    authDomain: 'stamina-app-2d353.firebaseapp.com',
+    storageBucket: 'stamina-app-2d353.firebasestorage.app',
+    measurementId: 'G-TYQ8G98T0L',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyChzqIDxdDCPCrszlgXwyibszU9AEJ-Pvw',
+    appId: '1:393887129327:web:8c00f5959845b48c46051a',
+    messagingSenderId: '393887129327',
+    projectId: 'stamina-app-2d353',
+    authDomain: 'stamina-app-2d353.firebaseapp.com',
+    storageBucket: 'stamina-app-2d353.firebasestorage.app',
+    measurementId: 'G-7RF3MFJEHL',
+  );
+
 }

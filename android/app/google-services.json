@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "410425228677",
-    "project_id": "stamina-quiz",
-    "storage_bucket": "stamina-quiz.firebasestorage.app"
+    "project_number": "393887129327",
+    "project_id": "stamina-app-2d353",
+    "storage_bucket": "stamina-app-2d353.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:410425228677:android:aa72dba7017f22ec90d8ec",
+        "mobilesdk_app_id": "1:393887129327:android:c30777638d23ea9c46051a",
         "android_client_info": {
           "package_name": "com.example.stamina_quiz"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAVsRjLz1w0i5-jOa4-uFH8cevAgTg-RiU"
+          "current_key": "AIzaSyBE7wHWLOpqx6DgeXZZlOiJVf3pVqXX1K0"
         }
       ],
       "services": {
