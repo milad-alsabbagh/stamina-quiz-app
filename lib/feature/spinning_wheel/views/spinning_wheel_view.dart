@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:stamina_quiz/core/widgets/game_score.dart';
 import 'package:stamina_quiz/feature/spinning_wheel/cubit/spinning_wheel_cubit.dart';
 import 'package:stamina_quiz/feature/spinning_wheel/cubit/spinning_wheel_state.dart';
+import 'package:stamina_quiz/feature/spinning_wheel/views/widgets/spinning_wheel.dart';
 import 'package:widget_spinning_wheel/widget_spinning_wheel.dart';
 
 class SpinningWheelView extends StatelessWidget {
@@ -38,7 +39,7 @@ class SpinningWheelView extends StatelessWidget {
                   Stack(
                     alignment: AlignmentDirectional.center,
                     children: [
-                      WidgetSpinningWheel(
+                      CustomSpinningWheel(
                         labels: const [
                           '20% Off 🤑',
                           '5% off',
@@ -46,6 +47,7 @@ class SpinningWheelView extends StatelessWidget {
                           '0% Off Sorry 😞',
                           '10% off',
                         ],
+                        defaultSpeed: 0.3,
                         colours: [
                           Colors.green[400] ?? Colors.green,
                           Colors.yellow[700] ?? Colors.yellow,
