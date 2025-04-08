@@ -94,16 +94,12 @@ class SpinningWheelView extends StatelessWidget {
                     child: ConfettiWidget(
                       confettiController: _wrongController,
                       blastDirectionality: BlastDirectionality.explosive,
-                      numberOfParticles:
-                          30, // Increase number of confetti pieces (default is 10)
-                      emissionFrequency:
-                          0.05, // More frequent emissions (default is 0.02)
-                      maxBlastForce: 10, // Higher speed/force (default is 20)
-                      minBlastForce:
-                          5, // Minimum force for variety (default is 5)
-                      particleDrag:
-                          0.1, // Less drag for faster movement (default is 0.1)
-                      minimumSize: const Size(10, 10), // Larger minimum size
+                      numberOfParticles: 30,
+                      emissionFrequency: 0.05,
+                      maxBlastForce: 10,
+                      minBlastForce: 5,
+                      particleDrag: 0.1,
+                      minimumSize: const Size(10, 10),
                       maximumSize: const Size(20, 20),
                       shouldLoop: false,
                       colors: const [
@@ -116,16 +112,12 @@ class SpinningWheelView extends StatelessWidget {
                     child: ConfettiWidget(
                       confettiController: _discountController,
                       blastDirectionality: BlastDirectionality.explosive,
-                      numberOfParticles:
-                          200, // Increase number of confetti pieces (default is 10)
-                      emissionFrequency:
-                          0.01, // More frequent emissions (default is 0.02)
-                      maxBlastForce: 100, // Higher speed/force (default is 20)
-                      minBlastForce:
-                          20, // Minimum force for variety (default is 5)
-                      particleDrag:
-                          0.05, // Less drag for faster movement (default is 0.1)
-                      minimumSize: const Size(10, 10), // Larger minimum size
+                      numberOfParticles: 200,
+                      emissionFrequency: 0.01,
+                      maxBlastForce: 100,
+                      minBlastForce: 20,
+                      particleDrag: 0.05,
+                      minimumSize: const Size(10, 10),
                       maximumSize: const Size(20, 20),
                       shouldLoop: false,
                       colors: const [

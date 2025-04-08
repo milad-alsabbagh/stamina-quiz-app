@@ -12,8 +12,6 @@ class QuizView extends StatelessWidget {
   final String discount;
   final ConfettiController _confettiController =
       ConfettiController(duration: const Duration(seconds: 3));
-  final ConfettiController _wrongController =
-      ConfettiController(duration: const Duration(seconds: 3));
 
   @override
   Widget build(BuildContext context) {
@@ -24,16 +22,9 @@ class QuizView extends StatelessWidget {
           // TODO: implement listener
         },
         builder: (context, state) {
-          if (state is CorrectAnswerState) {
+          if (state is CorrectAnswerState || state is WrongAnswerState) {
             UserModel().answer = true;
             _confettiController.play();
-            Future.delayed(const Duration(seconds: 5), () {
-              Navigator.pop(context);
-            });
-          }
-          if (state is WrongAnswerState) {
-            _wrongController.play();
-            UserModel().answer = false;
             Future.delayed(const Duration(seconds: 5), () {
               Navigator.pop(context);
             });
@@ -71,53 +62,34 @@ class QuizView extends StatelessWidget {
                     ],
                   ),
                   Align(
-                    alignment: Alignment.topCenter,
-                    child: ConfettiWidget(
-                      confettiController: _wrongController,
-                      blastDirectionality: BlastDirectionality.explosive,
-                      numberOfParticles:
-                          30, // Increase number of confetti pieces (default is 10)
-                      emissionFrequency:
-                          0.05, // More frequent emissions (default is 0.02)
-                      maxBlastForce: 10, // Higher speed/force (default is 20)
-                      minBlastForce:
-                          5, // Minimum force for variety (default is 5)
-                      particleDrag:
-                          0.1, // Less drag for faster movement (default is 0.1)
-                      minimumSize: const Size(10, 10), // Larger minimum size
-                      maximumSize: const Size(20, 20),
-                      shouldLoop: false,
-                      colors: const [
-                        Colors.red,
-                      ],
-                    ),
-                  ),
-                  Align(
-                    alignment: Alignment.center,
+                    alignment: state is WrongAnswerState
+                        ? Alignment.topCenter
+                        : Alignment.center,
                     child: ConfettiWidget(
                       confettiController: _confettiController,
                       blastDirectionality: BlastDirectionality.explosive,
-                      numberOfParticles:
-                          200, // Increase number of confetti pieces (default is 10)
-                      emissionFrequency:
-                          0.01, // More frequent emissions (default is 0.02)
-                      maxBlastForce: 100, // Higher speed/force (default is 20)
-                      minBlastForce:
-                          20, // Minimum force for variety (default is 5)
-                      particleDrag:
-                          0.05, // Less drag for faster movement (default is 0.1)
-                      minimumSize: const Size(10, 10), // Larger minimum size
+                      numberOfParticles: state is WrongAnswerState ? 30 : 200,
+                      emissionFrequency: 0.05,
+                      maxBlastForce: state is WrongAnswerState ? 10 : 100,
+                      minBlastForce: state is WrongAnswerState ? 5 : 20,
+                      particleDrag: state is WrongAnswerState ? 0.1 : 0.05,
+                      minimumSize: const Size(10, 10),
                       maximumSize: const Size(20, 20),
                       shouldLoop: false,
-                      colors: const [
-                        Colors.green,
-                        Colors.blue,
-                        Colors.red,
-                        Colors.yellow,
-                        Colors.white,
-                      ],
+                      colors: state is WrongAnswerState
+                          ? const [
+                              Colors.red,
+                            ]
+                          : const [
+                              Colors.green,
+                              Colors.blue,
+                              Colors.red,
+                              Colors.yellow,
+                              Colors.white,
+                            ],
                     ),
                   ),
+
                   Visibility(
                       visible: cubit.isShowDiscount,
                       child: Align(

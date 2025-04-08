@@ -30,24 +30,31 @@ class _FlipCardWidgetState extends State<FlipCardWidget> {
   void initState() {
     super.initState();
     _controller = FlipCardController();
-    if (!widget.isFlipped) {
-      log('Flipping from initState');
-      _controller.flipcard(); // Sync initial state
-    }
+    Future.delayed(const Duration(milliseconds: 500), () {
+      flipCard();
+    });
+    Future.delayed(const Duration(seconds: 8), () {
+      flipCard();
+    });
+    flipCard();
   }
 
-  @override
-  void didUpdateWidget(FlipCardWidget oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    log('flipping from update widget');
-    if (widget.isFlipped != oldWidget.isFlipped) {
-      if (widget.isFlipped && _controller.state!.isFront) {
-        _controller.flipcard(); // Sync to back
-      } else if (!widget.isFlipped && !_controller.state!.isFront) {
-        _controller.flipcard(); // Sync to front
-      }
-    }
+  Future<dynamic> flipCard() async {
+    print('flipping ');
+    await _controller.flipcard();
   }
+  // @override
+  // void didUpdateWidget(FlipCardWidget oldWidget) {
+  //   super.didUpdateWidget(oldWidget);
+  //   log('flipping from update widget');
+  //   if (widget.isFlipped != oldWidget.isFlipped) {
+  //     if (widget.isFlipped && _controller.state!.isFront) {
+  //       _controller.flipcard(); // Sync to back
+  //     } else if (!widget.isFlipped && !_controller.state!.isFront) {
+  //       _controller.flipcard(); // Sync to front
+  //     }
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {

@@ -12,6 +12,7 @@ class FlipCardCubit extends Cubit<FlipCardState> {
   int? previous = null;
   int currentDiscount = 0;
   double score = 0.0;
+  int cardFlipped = 1;
 
   void shuffleCards() {
     cards = kCards.map((card) => card.copyWith()).toList()..shuffle();
@@ -20,10 +21,10 @@ class FlipCardCubit extends Cubit<FlipCardState> {
 
   void check(int value, int index) {
     log('checking');
+    cardFlipped += 1;
 
     if (!cards[index].isFlipped) {
       cards[index].isFlipped = true;
-
       emit(FlipCardUpdatedState());
     }
     if (previous == null) {
@@ -34,8 +35,16 @@ class FlipCardCubit extends Cubit<FlipCardState> {
         score += 2.5;
         previous = null;
       } else {
-        log('not equal');
+        //finsh game and show score
+        //add to firebase
+
+        log('finish game navigate to home');
       }
+    }
+    if (cardFlipped == cards.length) {
+      //finish game and show score
+      // add to firebase
+      // navigate to home
     }
   }
 }

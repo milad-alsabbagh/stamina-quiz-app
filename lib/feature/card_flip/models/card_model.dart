@@ -2,9 +2,17 @@ class CardModel {
   final String imagePath;
   final int id;
   bool isFlipped;
-  CardModel(
-      {required this.id, required this.imagePath, this.isFlipped = false});
-  CardModel copyWith({int? id, String? imagePath, bool? isFlipped}) {
+
+  CardModel({
+    required this.id,
+    required this.imagePath,
+    this.isFlipped = false,
+  });
+  CardModel copyWith({
+    int? id,
+    String? imagePath,
+    bool? isFlipped,
+  }) {
     return CardModel(
       id: id ?? this.id,
       imagePath: imagePath ?? this.imagePath,
