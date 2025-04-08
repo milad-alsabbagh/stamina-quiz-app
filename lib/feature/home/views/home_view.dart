@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:stamina_quiz/feature/card_flip/views/flip_card_view.dart';
+import 'package:stamina_quiz/core/games_enum.dart';
 import 'package:stamina_quiz/feature/home/views/widgets/game_container.dart';
 import 'package:stamina_quiz/feature/user_info/views/user_info_view.dart';
 
@@ -28,7 +28,7 @@ class HomeView extends StatelessWidget {
                     Navigator.push(context,
                         MaterialPageRoute(builder: (context) {
                       return UserInfoView(
-                        gameNumber: 1,
+                        game: GamesEnum.luckWheel,
                       );
                     }));
                   },
@@ -48,16 +48,18 @@ class HomeView extends StatelessWidget {
                     onTap: () {
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
-                        return CardFlipView();
+                        return UserInfoView(
+                          game: GamesEnum.flipCard,
+                        );
                       }));
                     },
                     child: const GameContainer(
-                      gameName: 'Stamina Flip the card',
-                      gameDesc: 'Test your knowledge and WIN',
-                      discount: '20%',
+                      gameName: 'Stamina memory cards',
+                      gameDesc: 'You have strong memory right?',
+                      discount: '50%',
                     )),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               SizedBox(
@@ -66,7 +68,7 @@ class HomeView extends StatelessWidget {
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
                         return UserInfoView(
-                          gameNumber: 2,
+                          game: GamesEnum.quiz,
                         );
                       }));
                     },

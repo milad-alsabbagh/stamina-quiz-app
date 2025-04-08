@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:stamina_quiz/core/games_enum.dart';
 import 'package:stamina_quiz/core/models/user_model.dart';
+import 'package:stamina_quiz/feature/card_flip/views/flip_card_view.dart';
 import 'package:stamina_quiz/feature/quiz/quiz_level/quiz_level_view.dart';
 import 'package:stamina_quiz/feature/spinning_wheel/views/spinning_wheel_view.dart';
 import 'package:stamina_quiz/feature/user_info/views/widgets/custom_forn_field.dart';
 import 'package:stamina_quiz/feature/user_info/views/widgets/custom_sumbit_button.dart';
 
 class UserInfoView extends StatelessWidget {
-  UserInfoView({super.key, required this.gameNumber});
-  final int gameNumber;
+  UserInfoView({super.key, required this.game});
+  final GamesEnum game;
   final formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final nameController = TextEditingController();
@@ -74,7 +76,7 @@ class UserInfoView extends StatelessWidget {
                         },
                       ),
                       CustomSubmitButton(
-                        text: 'CONFIRM',
+                        text: 'GO',
                         onPressed: () {
                           if (formKey.currentState!.validate()) {
                             UserModel().name = nameController.text;
@@ -83,9 +85,12 @@ class UserInfoView extends StatelessWidget {
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => gameNumber == 1
-                                        ? SpinningWheelView()
-                                        : const QuizLevelsView()));
+                                    builder: (context) =>
+                                        game == GamesEnum.luckWheel
+                                            ? SpinningWheelView()
+                                            : game == GamesEnum.flipCard
+                                                ? FlipCardView()
+                                                : const QuizLevelsView()));
                           }
                         },
                       ),

@@ -1,6 +1,8 @@
 import 'dart:developer';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:stamina_quiz/core/models/user_model.dart';
 import 'package:stamina_quiz/feature/card_flip/cards_list.dart';
 import 'package:stamina_quiz/feature/card_flip/cubit/flip_card_state.dart';
 
@@ -12,11 +14,19 @@ class FlipCardCubit extends Cubit<FlipCardState> {
   int? previous = null;
   int currentDiscount = 0;
   double score = 0.0;
-  int cardFlipped = 1;
+  int cardFlipped = 0;
+  bool isInPlay = false;
 
   void shuffleCards() {
     cards = kCards.map((card) => card.copyWith()).toList()..shuffle();
     emit(FlipCardUpdatedState());
+  }
+
+  void startTheGame() {
+    Future.delayed(const Duration(seconds: 9), () {
+      isInPlay = true;
+      emit(FlipCardUpdatedState());
+    });
   }
 
   void check(int value, int index) {
@@ -36,6 +46,13 @@ class FlipCardCubit extends Cubit<FlipCardState> {
         previous = null;
       } else {
         //finsh game and show score
+        isInPlay = false;
+        addToFirestore();
+        if (score > 0.0) {
+          emit(FlipCardDiscountState());
+        } else {
+          emit(FlipCardGoodLuckNextTimeState());
+        }
         //add to firebase
 
         log('finish game navigate to home');
@@ -43,8 +60,20 @@ class FlipCardCubit extends Cubit<FlipCardState> {
     }
     if (cardFlipped == cards.length) {
       //finish game and show score
+      isInPlay = false;
+      emit(FlipCardDiscountState());
       // add to firebase
-      // navigate to home
+      addToFirestore();
     }
+  }
+
+  Future<void> addToFirestore() async {
+    await FirebaseFirestore.instance.collection('cardFlip').add({
+      'name': UserModel().name,
+      'phone': UserModel().phone,
+      'email': UserModel().email,
+      'discount': score,
+    });
+    UserModel().reset();
   }
 }

@@ -11,9 +11,10 @@ class FlipCardWidget extends StatefulWidget {
     required this.imagePath,
     required this.id,
     required this.onFlip,
+    required this.isInPlay,
     required this.isFlipped,
   });
-
+  final bool isInPlay;
   final int id;
   final bool isFlipped;
   final ValueChanged<int> onFlip;
@@ -36,7 +37,6 @@ class _FlipCardWidgetState extends State<FlipCardWidget> {
     Future.delayed(const Duration(seconds: 8), () {
       flipCard();
     });
-    flipCard();
   }
 
   Future<dynamic> flipCard() async {
@@ -59,20 +59,22 @@ class _FlipCardWidgetState extends State<FlipCardWidget> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () async {
-        print("Tapped card ${widget.id}, isFlipped: ${widget.isFlipped}");
-        if (!widget.isFlipped) {
-          log('Flipping to back');
-          await _controller.flipcard(); // Flip to back
-          log('Flipped to back, isFront=${_controller.state!.isFront}');
-          widget.onFlip(widget.id); // Update Cubit
-        } /* else {
+      onTap: widget.isInPlay
+          ? () async {
+              print("Tapped card ${widget.id}, isFlipped: ${widget.isFlipped}");
+              if (!widget.isFlipped) {
+                log('Flipping to back');
+                await _controller.flipcard(); // Flip to back
+                log('Flipped to back, isFront=${_controller.state!.isFront}');
+                widget.onFlip(widget.id); // Update Cubit
+              } /* else {
           log('Flipping to front');
           await _controller.flipcard(); // Flip back to front (optional)
           log('Flipped to front, isFront=${_controller.state.isFront}');
           widget.onFlip(widget.id); // Optional: Notify Cubit to reset
         } */
-      },
+            }
+          : null,
       child: FlipCard(
         rotateSide: RotateSide.right,
         onTapFlipping: false,
