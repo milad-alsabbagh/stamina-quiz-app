@@ -6,9 +6,11 @@ import 'package:stamina_quiz/feature/spinning_wheel/cubit/spinning_wheel_state.d
 class SpinningWheelCubit extends Cubit<SpinningWheelState> {
   SpinningWheelCubit() : super(SpinningWheelInitial());
   String discount = '';
+  bool canSpin = true;
   void checkAnswer(String label) {
     discount = label.split('%')[0];
     UserModel().discount = discount;
+    canSpin = false;
     if (discount != '0') {
       emit(DiscountState());
     } else {

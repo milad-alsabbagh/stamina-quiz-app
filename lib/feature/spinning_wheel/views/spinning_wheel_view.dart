@@ -2,6 +2,7 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:stamina_quiz/core/widgets/game_score.dart';
+import 'package:stamina_quiz/feature/home/views/home_view.dart';
 import 'package:stamina_quiz/feature/spinning_wheel/cubit/spinning_wheel_cubit.dart';
 import 'package:stamina_quiz/feature/spinning_wheel/cubit/spinning_wheel_state.dart';
 import 'package:stamina_quiz/feature/spinning_wheel/views/widgets/spinning_wheel.dart';
@@ -26,9 +27,21 @@ class SpinningWheelView extends StatelessWidget {
           SpinningWheelCubit cubit = BlocProvider.of(context);
           if (state is GoodLuckNextTimeState) {
             _wrongController.play();
+            Future.delayed(const Duration(seconds: 5), () {
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (context) {
+                return const HomeView();
+              }));
+            });
           }
           if (state is DiscountState) {
             _discountController.play();
+            Future.delayed(const Duration(seconds: 5), () {
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (context) {
+                return const HomeView();
+              }));
+            });
           }
           return Scaffold(
             appBar: AppBar(),
@@ -40,6 +53,7 @@ class SpinningWheelView extends StatelessWidget {
                     alignment: AlignmentDirectional.center,
                     children: [
                       CustomSpinningWheel(
+                        canSpin: cubit.canSpin,
                         labels: const [
                           '20% Off 🤑',
                           '5% off',

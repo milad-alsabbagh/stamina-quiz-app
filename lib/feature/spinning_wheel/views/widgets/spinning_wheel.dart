@@ -13,8 +13,10 @@ class CustomSpinningWheel extends StatefulWidget {
   final List<Color>? colours;
   final TextStyle? textStyle;
   final bool shouldVibrate;
+  final bool canSpin;
   const CustomSpinningWheel({
     super.key,
+    required this.canSpin,
     required this.labels,
     required this.onSpinComplete,
     required this.size,
@@ -62,38 +64,40 @@ class _CustomSpinningWheelState extends State<CustomSpinningWheel> {
 
   /// spins the wheel
   void spin({double? withSpeed}) {
-    if (timer != null) timer?.cancel();
-    print(withSpeed.toString());
-    currentSpeed = withSpeed ?? widget.defaultSpeed;
-    rateOfSlowDown = Random().nextDouble() / 500;
+    if (widget.canSpin) {
+      if (timer != null) timer?.cancel();
+      print(withSpeed.toString());
+      currentSpeed = withSpeed ?? widget.defaultSpeed;
+      rateOfSlowDown = Random().nextDouble() / 500;
 
-    timer = Timer.periodic(const Duration(milliseconds: 10), (timer) {
-      // update speed
-      currentSpeed -= rateOfSlowDown;
-      currentSpeed = currentSpeed.clamp(0, 1);
+      timer = Timer.periodic(const Duration(milliseconds: 10), (timer) {
+        // update speed
+        currentSpeed -= rateOfSlowDown;
+        currentSpeed = currentSpeed.clamp(0, 1);
 
-      currentOffset += currentSpeed;
+        currentOffset += currentSpeed;
 
-      if (widget.shouldVibrate) {
-        String latestCurrentLabel = currentLabel;
-        if (previousLabel != latestCurrentLabel) {
-          previousLabel = latestCurrentLabel;
-          HapticFeedback.heavyImpact();
+        if (widget.shouldVibrate) {
+          String latestCurrentLabel = currentLabel;
+          if (previousLabel != latestCurrentLabel) {
+            previousLabel = latestCurrentLabel;
+            HapticFeedback.heavyImpact();
+          }
         }
-      }
 
-      if (currentSpeed == 0) {
-        widget.onSpinComplete(currentLabel);
+        if (currentSpeed == 0) {
+          widget.onSpinComplete(currentLabel);
 
-        timer.cancel();
-      }
+          timer.cancel();
+        }
 
-      if (mounted) {
-        setState(() {});
-      } else {
-        timer.cancel();
-      }
-    });
+        if (mounted) {
+          setState(() {});
+        } else {
+          timer.cancel();
+        }
+      });
+    }
   }
 
   @override
@@ -107,15 +111,17 @@ class _CustomSpinningWheelState extends State<CustomSpinningWheel> {
           spin();
         },
         onVerticalDragUpdate: (details) {
-          int multiplier = -1;
+          if (widget.canSpin) {
+            int multiplier = -1;
 
-          // check if left or right
-          if (details.localPosition.dx >= widget.size / 2) {
-            multiplier = 1;
+            // check if left or right
+            if (details.localPosition.dx >= widget.size / 2) {
+              multiplier = 1;
+            }
+
+            currentOffset += multiplier * details.delta.dy / 50;
+            setState(() {});
           }
-
-          currentOffset += multiplier * details.delta.dy / 50;
-          setState(() {});
         },
         onVerticalDragEnd: (details) {
           double velocity = details.velocity.pixelsPerSecond.dy.abs() / 10000;
@@ -126,15 +132,17 @@ class _CustomSpinningWheelState extends State<CustomSpinningWheel> {
           spin(withSpeed: velocity);
         },
         onHorizontalDragUpdate: (details) {
-          int multiplier = 1;
+          if (widget.canSpin) {
+            int multiplier = 1;
 
-          // check if top or bottom half
-          if (details.localPosition.dy >= widget.size / 2) {
-            multiplier = -1;
+            // check if top or bottom half
+            if (details.localPosition.dy >= widget.size / 2) {
+              multiplier = -1;
+            }
+
+            currentOffset += multiplier * details.delta.dx / 50;
+            setState(() {});
           }
-
-          currentOffset += multiplier * details.delta.dx / 50;
-          setState(() {});
         },
         onHorizontalDragEnd: (details) {
           double velocity = details.velocity.pixelsPerSecond.dx.abs() / 10000;
