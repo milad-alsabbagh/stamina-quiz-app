@@ -38,7 +38,7 @@ class GameScore extends StatelessWidget {
                       fontSize: 64,
                       fontWeight: FontWeight.bold),
                 )
-              : SizedBox(),
+              : const SizedBox(),
           Text(
             summary,
             style: const TextStyle(
