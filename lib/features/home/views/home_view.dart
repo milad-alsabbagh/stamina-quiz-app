@@ -17,12 +17,31 @@ class HomeView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(
-                  width: double.infinity,
-                  height: MediaQuery.of(context).size.height / 4,
-                  child: Image.asset(
-                    'assets/images/logo.png',
-                  )),
+              Row(
+                children: [
+                  SizedBox(
+                      height: MediaQuery.of(context).size.height / 4,
+                      child: Image.asset(
+                        'assets/images/logo.png',
+                      )),
+                  const SizedBox(
+                    width: 15,
+                  ),
+                  const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Have a fun, Have A discount.',
+                        style: TextStyle(fontSize: 32),
+                      ),
+                      Text(
+                        'Test your knowledge, your memory and your luck.',
+                        style: TextStyle(fontSize: 32),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
               SizedBox(
                 child: GestureDetector(
                   onTap: () {
@@ -34,7 +53,7 @@ class HomeView extends StatelessWidget {
                     }));
                   },
                   child: const GameContainer(
-                    imagePath: 'assets/images/luckwheel.png',
+                    imagePath: 'assets/images/luck_wheel_logo.png',
                     gameName: 'Stamina Luck Wheel',
                     gameDesc: 'Feel lucky today? try your luck Here',
                     discount: '20%',
@@ -49,9 +68,9 @@ class HomeView extends StatelessWidget {
                     onTap: () {
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
-                        return FlipCardView(
-                            // game: GamesEnum.flipCard,
-                            );
+                        return UserInfoView(
+                          game: GamesEnum.flipCard,
+                        );
                       }));
                     },
                     child: const GameContainer(
@@ -78,6 +97,7 @@ class HomeView extends StatelessWidget {
                       gameName: 'Stamina Quiz',
                       gameDesc: 'Test your knowledge and WIN',
                       discount: '20%',
+                      imagePath: 'assets/images/quiz_logo.png',
                     )),
               ),
             ],
