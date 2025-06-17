@@ -34,7 +34,7 @@ class _FlipCardWidgetState extends State<FlipCardWidget> {
     Future.delayed(const Duration(milliseconds: 500), () {
       flipCard();
     });
-    Future.delayed(const Duration(seconds: 8), () {
+    Future.delayed(const Duration(seconds: 20), () {
       flipCard();
     });
   }
@@ -82,7 +82,7 @@ class _FlipCardWidgetState extends State<FlipCardWidget> {
             width: 140,
             color: Colors.black,
             child: Image.asset(
-              'assets/images/logo.png',
+              'assets/images/card_back.png',
               fit: BoxFit.contain,
             ),
           ),

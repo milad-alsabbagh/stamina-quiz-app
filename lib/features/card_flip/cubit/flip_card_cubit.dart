@@ -23,7 +23,7 @@ class FlipCardCubit extends Cubit<FlipCardState> {
   }
 
   void startTheGame() {
-    Future.delayed(const Duration(seconds: 9), () {
+    Future.delayed(const Duration(seconds: 10), () {
       isInPlay = true;
       emit(FlipCardUpdatedState());
     });
@@ -42,7 +42,7 @@ class FlipCardCubit extends Cubit<FlipCardState> {
     } else {
       if (previous == value) {
         log('equal');
-        score += 2.5;
+        score += 3;
         previous = null;
       } else {
         isInPlay = false;

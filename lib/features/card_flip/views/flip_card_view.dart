@@ -49,64 +49,68 @@ class FlipCardView extends StatelessWidget {
             appBar: AppBar(),
             body: Stack(
               children: [
-                Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        children: [
-                          const Text(
-                            'Your score is:',
-                            style: TextStyle(fontSize: 24, color: Colors.white),
-                          ),
-                          Text(
-                            '${cubit.score.toString()}%',
-                            style: const TextStyle(
-                                fontSize: 24,
-                                color: Colors.green,
-                                fontWeight: FontWeight.bold),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
                           children: [
-                            SizedBox(
-                              width: (4 * 140) + (3 * 8),
-                              height: ((cubit.cards.length / 4).ceil() * 200) +
-                                  (((cubit.cards.length / 4).ceil() - 1) * 8),
-                              child: GridView.builder(
-                                itemCount: cubit.cards.length,
-                                gridDelegate:
-                                    const SliverGridDelegateWithMaxCrossAxisExtent(
-                                  childAspectRatio: 140 / 200,
-                                  crossAxisSpacing: 8,
-                                  mainAxisSpacing: 8,
-                                  mainAxisExtent: 200,
-                                  maxCrossAxisExtent: 140,
-                                ),
-                                itemBuilder: (context, index) {
-                                  return FlipCardWidget(
-                                    isInPlay: cubit.isInPlay,
-                                    imagePath: cubit.cards[index].imagePath,
-                                    id: cubit.cards[index].id,
-                                    isFlipped: cubit.cards[index].isFlipped,
-                                    onFlip: (id) {
-                                      cubit.check(id, index);
-                                    },
-                                  );
-                                },
-                              ),
+                            const Text(
+                              'Your score is:',
+                              style:
+                                  TextStyle(fontSize: 24, color: Colors.white),
+                            ),
+                            Text(
+                              '${cubit.score.toString()}%',
+                              style: const TextStyle(
+                                  fontSize: 24,
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SizedBox(
+                                width: (6 * 140) + (3 * 8),
+                                height: ((cubit.cards.length / 4).ceil() *
+                                        200) +
+                                    (((cubit.cards.length / 4).ceil() - 1) * 8),
+                                child: GridView.builder(
+                                  itemCount: cubit.cards.length,
+                                  gridDelegate:
+                                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                                    childAspectRatio: 140 / 200,
+                                    crossAxisSpacing: 8,
+                                    mainAxisSpacing: 8,
+                                    mainAxisExtent: 200,
+                                    maxCrossAxisExtent: 140,
+                                  ),
+                                  itemBuilder: (context, index) {
+                                    return FlipCardWidget(
+                                      isInPlay: cubit.isInPlay,
+                                      imagePath: cubit.cards[index].imagePath,
+                                      id: cubit.cards[index].id,
+                                      isFlipped: cubit.cards[index].isFlipped,
+                                      onFlip: (id) {
+                                        cubit.check(id, index);
+                                      },
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
                 Align(
                   alignment: Alignment.topCenter,

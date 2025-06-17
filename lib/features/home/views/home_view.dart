@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:stamina_quiz/core/games_enum.dart';
+import 'package:stamina_quiz/features/card_flip/views/flip_card_view.dart';
 import 'package:stamina_quiz/features/home/views/widgets/game_container.dart';
 import 'package:stamina_quiz/features/user_info/views/user_info_view.dart';
 
@@ -48,15 +49,16 @@ class HomeView extends StatelessWidget {
                     onTap: () {
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
-                        return UserInfoView(
-                          game: GamesEnum.flipCard,
-                        );
+                        return FlipCardView(
+                            // game: GamesEnum.flipCard,
+                            );
                       }));
                     },
                     child: const GameContainer(
+                      imagePath: 'assets/images/flip_card_logo.png',
                       gameName: 'Stamina memory cards',
                       gameDesc: 'You have strong memory right?',
-                      discount: '50%',
+                      discount: '30%',
                     )),
               ),
               const SizedBox(
