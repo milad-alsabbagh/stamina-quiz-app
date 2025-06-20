@@ -1,0 +1,2 @@
+C:/Users/man_f/OneDrive/Desktop/stamina_quiz/android/app/.cxx/Debug/28074f37/armeabi-v7a/CMakeFiles/edit_cache.dir
+C:/Users/man_f/OneDrive/Desktop/stamina_quiz/android/app/.cxx/Debug/28074f37/armeabi-v7a/CMakeFiles/rebuild_cache.dir

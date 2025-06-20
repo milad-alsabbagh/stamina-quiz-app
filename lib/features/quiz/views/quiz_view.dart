@@ -86,7 +86,6 @@ class _QuizViewState extends State<QuizView> {
                           return InkWell(
                             onTap: cubit.isEnable
                                 ? () {
-                                    print('Answer tapped: ${e.answerText}');
                                     cubit.checkAnswer(e.trueFalse);
                                   }
                                 : null,

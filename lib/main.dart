@@ -1,8 +1,9 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:stamina_quiz/core/mi_theme/themes.dart';
-import 'package:stamina_quiz/features/home/views/home_view.dart';
+
 import 'package:stamina_quiz/features/stats/shared_preferences/stats_shared_preferences.dart';
+import 'package:stamina_quiz/features/video_view/video.dart';
 import 'package:stamina_quiz/firebase_options.dart';
 
 void main() async {
@@ -24,7 +25,7 @@ class StaminaQuiz extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Stamina quiz',
       theme: CustomThemeMode.dark,
-      home: const HomeView(),
+      home: const VideoView(),
     );
   }
 }
