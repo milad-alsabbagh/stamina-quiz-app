@@ -32,7 +32,7 @@ class HomeView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Have a fun, Have A discount.',
+                            'Have a fun, get A discount.',
                             style: TextStyle(fontSize: 32),
                           ),
                           Text(

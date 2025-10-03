@@ -70,6 +70,7 @@ class FlipCardCubit extends Cubit<FlipCardState> {
       'name': UserModel().name,
       'phone': UserModel().phone,
       'email': UserModel().email,
+      'location': UserModel().location,
       'discount': score,
     });
     UserModel().reset();

@@ -8,6 +8,7 @@ import 'package:stamina_quiz/features/home/views/home_view.dart';
 import 'package:stamina_quiz/features/spinning_wheel/cubit/spinning_wheel_cubit.dart';
 import 'package:stamina_quiz/features/spinning_wheel/cubit/spinning_wheel_state.dart';
 import 'package:stamina_quiz/features/spinning_wheel/views/widgets/mi_custom_wheel.dart';
+import 'package:stamina_quiz/features/video_view/video_view.dart';
 
 class SpinningWheelView extends StatelessWidget {
   SpinningWheelView({super.key});
@@ -29,7 +30,7 @@ class SpinningWheelView extends StatelessWidget {
             Future.delayed(const Duration(seconds: 5), () {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (_) => const HomeView()),
+                MaterialPageRoute(builder: (_) => const VideoView()),
                 (route) => false,
               );
             });
@@ -39,7 +40,7 @@ class SpinningWheelView extends StatelessWidget {
             Future.delayed(const Duration(seconds: 5), () {
               Navigator.pushReplacement(context,
                   MaterialPageRoute(builder: (context) {
-                return const HomeView();
+                return const VideoView();
               }));
             });
           }

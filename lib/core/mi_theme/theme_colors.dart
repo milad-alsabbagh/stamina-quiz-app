@@ -42,7 +42,7 @@ class DarkThemeColors extends ThemeColors {
           scaffoldBackgroundColor: Colors.blueGrey.shade900,
           fABBackgroundColor: Colors.blueGrey.shade500,
           fABForegroundColor: Colors.blueGrey.shade200,
-          appBarBackgroundColor: Colors.blueGrey.shade800,
+          appBarBackgroundColor: Colors.blueGrey.shade900,
           appBarForegroundColor: Colors.blueGrey.shade500,
           drawerBackgroundColor: Colors.blueGrey.shade800,
           navBarBackgroundColor: Colors.blueGrey.shade800,

@@ -8,6 +8,7 @@ import 'package:stamina_quiz/features/home/views/home_view.dart';
 import 'package:stamina_quiz/features/quiz/cubit/quiz_cubit.dart';
 import 'package:stamina_quiz/features/quiz/cubit/quiz_state.dart';
 import 'package:stamina_quiz/features/quiz/views/widgets/answer_container.dart';
+import 'package:stamina_quiz/features/video_view/video_view.dart';
 
 class QuizView extends StatefulWidget {
   const QuizView({super.key, required this.difficulty, required this.discount});
@@ -51,7 +52,7 @@ class _QuizViewState extends State<QuizView> {
             Future.delayed(const Duration(seconds: 5), () {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (_) => const HomeView()),
+                MaterialPageRoute(builder: (_) => const VideoView()),
                 (route) => false,
               );
             });
@@ -61,7 +62,7 @@ class _QuizViewState extends State<QuizView> {
             Future.delayed(const Duration(seconds: 5), () {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (_) => const HomeView()),
+                MaterialPageRoute(builder: (_) => const VideoView()),
                 (route) => false,
               );
             });

@@ -1,0 +1,2 @@
+C:/Users/man_f/OneDrive/Desktop/stamina_quiz/android/app/.cxx/RelWithDebInfo/2y3w604i/x86/CMakeFiles/edit_cache.dir
+C:/Users/man_f/OneDrive/Desktop/stamina_quiz/android/app/.cxx/RelWithDebInfo/2y3w604i/x86/CMakeFiles/rebuild_cache.dir

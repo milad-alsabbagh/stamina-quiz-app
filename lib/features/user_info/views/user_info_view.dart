@@ -57,24 +57,24 @@ class UserInfoView extends StatelessWidget {
                           return null;
                         },
                       ),
-                      CustomTextFormField(
-                        controller: phoneController,
-                        labelText: 'Enter Your phone',
-                        errorText: '* Please Enter your phone',
-                        keyboardType: TextInputType.phone,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            if (emailController.text.isEmpty) {
-                              return '* please enter either email or phone';
-                            }
-                          } else {
-                            if (value.length != 10) {
-                              return '* please enter a valid 10-digit phone number';
-                            }
-                          }
-                          return null;
-                        },
-                      ),
+                      // CustomTextFormField(
+                      //   controller: phoneController,
+                      //   labelText: 'Enter Your phone',
+                      //   errorText: '* Please Enter your phone',
+                      //   keyboardType: TextInputType.phone,
+                      //   validator: (value) {
+                      //     if (value == null || value.trim().isEmpty) {
+                      //       if (emailController.text.isEmpty) {
+                      //         return '* please enter either email or phone';
+                      //       }
+                      //     } else {
+                      //       if (value.length != 10) {
+                      //         return '* please enter a valid 10-digit phone number';
+                      //       }
+                      //     }
+                      //     return null;
+                      //   },
+                      // ),
                       CustomSubmitButton(
                         text: 'GO',
                         onPressed: () {

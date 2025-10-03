@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:stamina_quiz/core/mi_theme/themes.dart';
 
 import 'package:stamina_quiz/features/stats/shared_preferences/stats_shared_preferences.dart';
-import 'package:stamina_quiz/features/video_view/video.dart';
+import 'package:stamina_quiz/features/video_view/video_view.dart';
 import 'package:stamina_quiz/firebase_options.dart';
 
 void main() async {
@@ -29,3 +29,4 @@ class StaminaQuiz extends StatelessWidget {
     );
   }
 }
+// TODO go to videoView after finish game

@@ -6,6 +6,7 @@ import 'package:stamina_quiz/features/card_flip/cubit/flip_card_cubit.dart';
 import 'package:stamina_quiz/features/card_flip/cubit/flip_card_state.dart';
 import 'package:stamina_quiz/features/card_flip/views/widgets/flip_card.dart';
 import 'package:stamina_quiz/features/home/views/home_view.dart';
+import 'package:stamina_quiz/features/video_view/video_view.dart';
 
 class FlipCardView extends StatelessWidget {
   FlipCardView({super.key});
@@ -30,7 +31,7 @@ class FlipCardView extends StatelessWidget {
             Future.delayed(const Duration(seconds: 5), () {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (_) => const HomeView()),
+                MaterialPageRoute(builder: (_) => const VideoView()),
                 (route) => false,
               );
             });
@@ -40,7 +41,7 @@ class FlipCardView extends StatelessWidget {
             Future.delayed(const Duration(seconds: 5), () {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (_) => const HomeView()),
+                MaterialPageRoute(builder: (_) => const VideoView()),
                 (route) => false,
               );
             });

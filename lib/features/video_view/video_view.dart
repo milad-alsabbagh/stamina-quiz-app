@@ -25,13 +25,13 @@ class _VideoViewState extends State<VideoView>
           ..initialize().then((_) {
             _videoPlayerController.play();
             _videoPlayerController.setLooping(true); // Loop the video
-            _videoPlayerController.setVolume(0.0); // Mute the video
+            _videoPlayerController.setVolume(50); // Mute the video
             setState(() {}); // Rerender to show the video
           });
 
     _animationController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 2),
+      duration: const Duration(microseconds: 1500),
     );
 
     _slideAnimation = Tween<Offset>(
@@ -56,10 +56,9 @@ class _VideoViewState extends State<VideoView>
       _animationController.forward(); // Start the slide-up animation
     });
 
-    // Optionally, if you want to navigate to a completely new route
-    // after the animation finishes, you can use:
     _animationController.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
+        _videoPlayerController.pause();
         Navigator.of(context)
             .push(
           PageRouteBuilder(
@@ -146,8 +145,6 @@ class _VideoViewState extends State<VideoView>
           ),
         ),
       ),
-
-      // The "Next Screen" that slides up
       if (_showNextScreen)
         SlideTransition(
           position: _slideAnimation,
@@ -155,5 +152,4 @@ class _VideoViewState extends State<VideoView>
         )
     ]));
   }
-}// Your second screen widget
-            
+}

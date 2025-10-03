@@ -1,0 +1,2 @@
+D:/stamina/apps/stamina_quiz/android/app/.cxx/RelWithDebInfo/234y195f/x86/CMakeFiles/edit_cache.dir
+D:/stamina/apps/stamina_quiz/android/app/.cxx/RelWithDebInfo/234y195f/x86/CMakeFiles/rebuild_cache.dir

@@ -7,6 +7,7 @@ class UserModel {
   String? phone;
   String? discount;
   bool? answer;
+  String location = 'Madison Bottle hill';
 
   void reset() {
     name = '';
@@ -14,10 +15,11 @@ class UserModel {
     phone = '';
     discount = '';
     answer = false;
+    location = 'Madison Bottle hill';
   }
 
   @override
   String toString() {
-    return 'name : $name phone : $phone email: $email discount: $discount answer: $answer';
+    return 'name : $name phone : $phone email: $email discount: $discount answer: $answer location: $location';
   }
 }

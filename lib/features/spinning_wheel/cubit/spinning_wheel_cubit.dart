@@ -26,6 +26,7 @@ class SpinningWheelCubit extends Cubit<SpinningWheelState> {
       'phone': UserModel().phone,
       'email': UserModel().email,
       'discount': UserModel().discount,
+      'location': UserModel().location,
     });
     UserModel().reset();
   }

@@ -72,7 +72,8 @@ class QuizCubit extends Cubit<QuizState> {
       'phone': UserModel().phone,
       'email': UserModel().email,
       'discount': UserModel().discount,
-      'answer': UserModel().answer
+      'answer': UserModel().answer,
+      'location': UserModel().location,
     });
     UserModel().reset();
   }
