@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:stamina_quiz/features/home/views/home_view.dart';
+import 'package:stamina_quiz/core/games_enum.dart';
+import 'package:stamina_quiz/features/user_info/views/user_info_view.dart';
 import 'package:video_player/video_player.dart';
 // Import the next screen
 
@@ -63,7 +64,9 @@ class _VideoViewState extends State<VideoView>
             .push(
           PageRouteBuilder(
             pageBuilder: (context, animation, secondaryAnimation) =>
-                const HomeView(),
+                UserInfoView(
+              game: GamesEnum.luckWheel,
+            ),
             transitionsBuilder:
                 (context, animation, secondaryAnimation, child) {
               return FadeTransition(
@@ -148,7 +151,9 @@ class _VideoViewState extends State<VideoView>
       if (_showNextScreen)
         SlideTransition(
           position: _slideAnimation,
-          child: const HomeView(),
+          child: UserInfoView(
+            game: GamesEnum.luckWheel,
+          ),
         )
     ]));
   }

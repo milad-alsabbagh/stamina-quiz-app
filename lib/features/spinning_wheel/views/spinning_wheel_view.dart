@@ -4,7 +4,6 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:stamina_quiz/core/widgets/game_score.dart';
-import 'package:stamina_quiz/features/home/views/home_view.dart';
 import 'package:stamina_quiz/features/spinning_wheel/cubit/spinning_wheel_cubit.dart';
 import 'package:stamina_quiz/features/spinning_wheel/cubit/spinning_wheel_state.dart';
 import 'package:stamina_quiz/features/spinning_wheel/views/widgets/mi_custom_wheel.dart';
@@ -58,7 +57,7 @@ class SpinningWheelView extends StatelessWidget {
                         labels: const [
                           '20% Off 🤑',
                           '5% off',
-                          '13% Off',
+                          '8% Off',
                           '0% Off Sorry 😞',
                           '10% off',
                         ],
